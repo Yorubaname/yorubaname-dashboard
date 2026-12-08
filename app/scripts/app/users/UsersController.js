@@ -50,9 +50,15 @@ angular.module('UsersModule').controller('userListCtrl', [
       });
     };
 
-    $scope.toggleAll = function (checked, visibleUsers) {
-      (visibleUsers || []).forEach(function (user) {
-        user.isSelected = !!checked;
+    function isLoggedInUser(user) {
+      var me = $scope.logged_in_user && $scope.logged_in_user.email;
+      return Boolean(me) && (user.email || '').toLowerCase() === me.toLowerCase();
+    }
+
+    // The admin's own row is never selected: the API refuses a request that disables yourself.
+    $scope.toggleAll = function (checked, matchingUsers) {
+      (matchingUsers || []).forEach(function (user) {
+        user.isSelected = Boolean(checked) && !isLoggedInUser(user);
       });
     };
 

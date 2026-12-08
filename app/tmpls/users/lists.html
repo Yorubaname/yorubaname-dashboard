@@ -19,7 +19,7 @@
         <table class="table table-yuk2" id="users_table">
             <thead>
                 <tr>
-                    <th ng-show="isAdmin" style="width:30px;"><input type="checkbox" id="select-all-users" title="Select all shown" ng-model="allChecked" ng-change="toggleAll(allChecked, filteredUsers)"></th>
+                    <th ng-show="isAdmin" style="width:30px;"><input type="checkbox" id="select-all-users" title="Select every user matching the filter, on all pages" ng-model="allChecked" ng-change="toggleAll(allChecked, filteredUsers)"></th>
                     <th ng-click="sort('email')">
                       Email Address
                       <span class="glyphicon sort-icon" ng-show="sortKey=='email'" ng-class="{'glyphicon-chevron-up':reverse,'glyphicon-chevron-down':!reverse}"></span>

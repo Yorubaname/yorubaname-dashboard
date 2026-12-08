@@ -32,6 +32,7 @@ describe('Module: UsersModule: Controller: userListCtrl', function () {
     postResponse = {message: '1 user(s) disabled.'};
     angular.mock.module('UsersModule');
     angular.mock.inject(function ($rootScope, $controller) {
+      $rootScope.logged_in_user = {email: 'User5@Example.com'};
       $scope = $rootScope.$new();
       usersService = {
         // A fresh copy per call, as a real refetch returns new objects.
@@ -87,6 +88,13 @@ describe('Module: UsersModule: Controller: userListCtrl', function () {
     $scope.toggleAll(true, [$scope.usersList[0], $scope.usersList[1]]);
 
     expect($scope.selectedEmails().length).toBe(2);
+  });
+
+  it('toggleAll never selects the logged-in admin, whatever the email casing', function () {
+    $scope.toggleAll(true, $scope.usersList);
+
+    expect($scope.selectedEmails().length).toBe(50);
+    expect($scope.selectedEmails()).not.toContain('user5@example.com');
   });
 
   it('disableSelected posts the selected emails, then refetches and clears the selection', function () {
