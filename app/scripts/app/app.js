@@ -22,6 +22,7 @@ angular.module('dashboardappApp', [
   'angularUtils.directives.dirPagination',
   // application modules
   'domainConfigModule',
+  'SessionModule',
   'AuthModule'
 ])  /* Config Block */.config([
   '$provide',
@@ -32,7 +33,8 @@ angular.module('dashboardappApp', [
     $provide.factory('MyHttpInterceptor', [
       '$localStorage',
       '$q',
-      function ($localStorage, $q) {
+      'sessionGuard',
+      function ($localStorage, $q, sessionGuard) {
         return {
           // On request success
           request: function (config) {
@@ -62,9 +64,9 @@ angular.module('dashboardappApp', [
             return response || $q.when(response);
           },
           // On response failure
+          // On response failure: a 401 while logged in ends the session (e.g. the account was disabled).
           responseError: function (rejection) {
-            // Return the promise rejection.
-            return $q.reject(rejection);
+            return sessionGuard.responseError(rejection);
           }
         };
       }
