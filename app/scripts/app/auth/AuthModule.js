@@ -2,6 +2,7 @@
 
 angular.module('AuthModule', [
     'domainConfigModule',
+    'SessionModule',
     'CommonModule', 
     'UsersModule', 
     'NamesModule', 

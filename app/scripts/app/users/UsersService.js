@@ -39,6 +39,15 @@ angular.module('UsersModule').service('usersService', [
     this.getUsers = function (params) {
       return api.get('/v1/auth/users', params);
     };
+    this.getMeta = function () {
+      return api.get('/v1/auth/meta');
+    };
+    this.disableUsers = function (emails) {
+      return api.postJson('/v1/auth/users/disable', { emails: emails });
+    };
+    this.enableUsers = function (emails) {
+      return api.postJson('/v1/auth/users/enable', { emails: emails });
+    };
     this.deleteUser = function (user, fn) {
       return api.deleteJson('/v1/auth/users/' + user.email, user).success(function () {
         toastr.success('User account with email ' + user.email + ' has been deleted.');

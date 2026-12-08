@@ -9,7 +9,8 @@ angular.module('AuthModule').service('AuthService', [
   '$timeout',
   'toastr',
   'ENV',
-  function (api, usersApi, $localStorage, $state, $rootScope, $timeout, toastr, ENV) {
+  'sessionGuard',
+  function (api, usersApi, $localStorage, $state, $rootScope, $timeout, toastr, ENV, sessionGuard) {
     this.getUser = function () {
       return api.get('/v1/auth/user').then(function (response) {
         return response;
@@ -51,14 +52,7 @@ angular.module('AuthModule').service('AuthService', [
     };
     // Log out function
     this.logout = function () {
-      delete $localStorage.isAuthenticated;
-      delete $localStorage.role;
-      delete $localStorage.username;
-      delete $localStorage.email;
-      delete $localStorage.id;
-      delete $localStorage.token;
-      delete $localStorage.baseUrl;
-      $rootScope.logged_in_user = null;
+      sessionGuard.clearSession();
       $timeout(function () {
         $state.go('login');
         toastr.info('You are now logged out.');
