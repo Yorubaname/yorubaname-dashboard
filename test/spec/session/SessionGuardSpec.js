@@ -5,8 +5,14 @@ describe('Module: SessionModule: Factory: sessionGuard', function () {
 
   beforeEach(function () {
     angular.mock.module('SessionModule', function ($provide) {
-      $provide.value('$state', {go: jasmine.createSpy('go')});
-      $provide.value('toastr', {error: jasmine.createSpy('error'), info: jasmine.createSpy('info')});
+      // spyOn rather than jasmine.createSpy: the build's jshint config does not know the jasmine global.
+      var state = {go: function () {}};
+      var toastr = {error: function () {}, info: function () {}};
+      spyOn(state, 'go');
+      spyOn(toastr, 'error');
+      spyOn(toastr, 'info');
+      $provide.value('$state', state);
+      $provide.value('toastr', toastr);
     });
     angular.mock.inject(function (_sessionGuard_, _$localStorage_, _$state_, _toastr_, _$timeout_, _$rootScope_) {
       sessionGuard = _sessionGuard_;
