@@ -4,6 +4,7 @@
         <span ng-show="isAdmin">
             <button class="btn btn-warning btn-sm" id="disable-selected" ng-click="disableSelected()" ng-disabled="!selectedEmails().length">Disable selected</button>
             <button class="btn btn-default btn-sm" id="enable-selected" ng-click="enableSelected()" ng-disabled="!selectedEmails().length">Enable selected</button>
+            <span class="help-block" id="disable-scope-note">Disabling or enabling a user applies to both the names and dictionary dashboards.</span>
         </span>
     </div>
     <div class="col-md-3">
