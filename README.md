@@ -51,10 +51,11 @@ The build fingerprints `scripts/`, `styles/` and the templates (bundled into `sc
 Apply it to both nginx server blocks that serve this dashboard (`/var/www/dashboard-new/` for PROD and `/var/www/dashboard-staging/` for staging):
 
 1. Copy the file to the server, for example `/etc/nginx/snippets/dashboard-cache.conf`.
-2. Inside each server block add `include /etc/nginx/snippets/dashboard-cache.conf;`. `root` must be set on the server block itself, not only inside `location /`, because regex locations do not inherit it.
+2. Inside each server block add `include /etc/nginx/snippets/dashboard-cache.conf;`. The snippet's regex locations take over html, js, css and font requests from `location /`, and nothing set inside `location /` applies to them. So first move `root` and `index`, plus any `auth_basic` and security `add_header` lines (HSTS, X-Frame-Options and so on), from `location /` to the server block, or repeat them inside the snippet's two locations. Otherwise a staging password or a security header silently stops applying to `index.html` and the bundles.
 3. Run `sudo nginx -t && sudo systemctl reload nginx`.
 4. Check: `curl -sI https://dashboard.yorubaname.com/ | grep -i cache-control` prints `no-cache`.
 
 Notes:
+- Apply the snippet before, or together with, the first release that ships this change. Browsers that cached `index.html` before the snippet was in place keep their copy until their own guess expires, so editors may need one last hard reload after that release. After that, a normal reload is enough.
 - `.htaccess` in `app/` is not used: nginx ignores it, and the deploy excludes it.
 - Keep the deploy's `rsync` without `--delete`. Old fingerprinted files then stay on the server, so a tab that is still open on the previous release keeps working until it is reloaded.
