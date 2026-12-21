@@ -1,7 +1,7 @@
 <div class="row etymology" ng-repeat="etymology in name.etymology track by $index">
     <div class="col-sm-4">
         <label>Part</label>
-        <input type="text" ng-disabled="!etymology.isFresh" class="form-control" name="part[{{$index}}]" ng-model="etymology.part" ng-blur="fetch_definitions(etymology)" required>
+        <input type="text" ng-disabled="!etymology.isFresh" class="form-control" name="part[{{$index}}]" ng-model="etymology.part" ng-blur="fetch_definitions(etymology)" required keyboard>
         <span ng-show="form.part[{{$index}}].$invalid && !form.part[{{$index}}].$pristine"
             class="help-block text-danger">This etymology part is required</span>
     </div>
