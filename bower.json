@@ -37,7 +37,8 @@
     "ng-tags-input": "3.0.0",
     "angularUtils-pagination": "angular-utils-pagination#0.9.3",
     "keyboard": "1.22.4",
-    "countUp.js": "countup#1.7.0"
+    "countUp.js": "countup#1.7.0",
+    "jquery": "3.7.1"
   },
   "devDependencies": {
     "angular-mocks": "1.4.7"
@@ -46,6 +47,7 @@
   "moduleName": "dashboardappApp",
   "resolutions": {
     "angular": "1.4.7",
+    "jquery": "3.7.1",
     "keyboard": "1.22.4"
   }
 }
