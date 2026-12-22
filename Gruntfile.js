@@ -58,7 +58,7 @@ module.exports = function (grunt) {
       },
       styles: {
         files: ['<%= yeoman.app %>/styles/{,*/}*.css'],
-        tasks: ['newer:copy:styles', 'autoprefixer']
+        tasks: ['newer:copy:styles', 'postcss']
       },
       gruntfile: {
         files: ['Gruntfile.js']
@@ -163,9 +163,11 @@ module.exports = function (grunt) {
     },
 
     // Add vendor prefixed styles
-    autoprefixer: {
+    postcss: {
       options: {
-        browsers: ['last 1 version']
+        processors: [
+          require('autoprefixer')({ overrideBrowserslist: ['last 1 version'] })
+        ]
       },
       server: {
         options: {
@@ -256,28 +258,6 @@ module.exports = function (grunt) {
       }
     },
 
-    imagemin: {
-      dist: {
-        files: [{
-          expand: true,
-          cwd: '<%= yeoman.app %>/images',
-          src: '{,*/}*.{png,jpg,jpeg,gif}',
-          dest: '<%= yeoman.dist %>/images'
-        }]
-      }
-    },
-
-    svgmin: {
-      dist: {
-        files: [{
-          expand: true,
-          cwd: '<%= yeoman.app %>/images',
-          src: '{,*/}*.svg',
-          dest: '<%= yeoman.dist %>/images'
-        }]
-      }
-    },
-
     htmlmin: {
       dist: {
         options: htmlminOptions,
@@ -319,13 +299,6 @@ module.exports = function (grunt) {
       }
     },
 
-    // Replace Google CDN references
-    cdnify: {
-      dist: {
-        html: ['<%= yeoman.dist %>/*.html']
-      }
-    },
-
     // Copies remaining files to places other tasks can use
     copy: {
       dist: {
@@ -339,7 +312,7 @@ module.exports = function (grunt) {
             '.htaccess',
             '*.html',
             'views/{,*/}*.html',
-            'images/{,*/}*.{webp}',
+            'images/{,*/}*.{png,jpg,jpeg,gif,webp,svg}',
             'styles/fonts/{,*/}*.*'
           ]
         }, {
@@ -362,22 +335,7 @@ module.exports = function (grunt) {
       }
     },
 
-    // Run some tasks in parallel to speed up the build process
-    concurrent: {
-      server: [
-        'copy:styles'
-      ],
-      test: [
-        'copy:styles'
-      ],
-      dist: [
-        'copy:styles',
-        'imagemin',
-        'svgmin'
-      ]
-    },
-
-    // Test settings
+    // Test settings (run by the karma task registered below)
     karma: {
       unit: {
         configFile: 'karma.conf.js',
@@ -430,6 +388,28 @@ module.exports = function (grunt) {
     }
   });
 
+  // Runs karma through its own API (grunt-karma is unmaintained and has an unpatched advisory).
+  grunt.registerMultiTask('karma', 'Run the Karma unit tests', function () {
+    var done = this.async();
+    var karma = require('karma');
+    karma.config
+      .parseConfig(
+        require('path').resolve(this.data.configFile),
+        { singleRun: this.data.singleRun },
+        { promiseConfig: true, throwErrors: true }
+      )
+      .then(
+        function (config) {
+          new karma.Server(config, function (exitCode) {
+            done(exitCode === 0);
+          }).start();
+        },
+        function (err) {
+          grunt.log.error(err);
+          done(false);
+        }
+      );
+  });
 
   grunt.registerTask('serve', 'Compile then start a connect web server', function (target) {
     if (target === 'dist') {
@@ -441,8 +421,8 @@ module.exports = function (grunt) {
       'clean:server',
       'ngconstant:development',
       //'wiredep',
-      'concurrent:server',
-      'autoprefixer:server',
+      'copy:styles',
+      'postcss:server',
       'connect:livereload',
       'watch'
     ]);
@@ -457,8 +437,8 @@ module.exports = function (grunt) {
     'jshint',
     'clean:server',
     'wiredep',
-    'concurrent:test',
-    'autoprefixer',
+    'copy:styles',
+    'postcss',
     'connect:test',
     'karma'
   ]);
@@ -471,12 +451,11 @@ module.exports = function (grunt) {
     //'wiredep', // TODO investigate as this injects jquery. Should not be needed
     'useminPrepare',
     'ngtemplates',
-    'concurrent:dist',
-    'autoprefixer',
+    'copy:styles',
+    'postcss',
     'concat',
     'ngAnnotate',
     'copy:dist',
-    //'cdnify',
     'cssmin',
     'uglify',
     'filerev',
@@ -492,12 +471,11 @@ module.exports = function (grunt) {
     //'wiredep', // TODO investigate as this injects jquery. Should not be needed
     'useminPrepare',
     'ngtemplates',
-    'concurrent:dist',
-    'autoprefixer',
+    'copy:styles',
+    'postcss',
     'concat',
     'ngAnnotate',
     'copy:dist',
-    //'cdnify',
     'cssmin',
     'uglify',
     'filerev',
@@ -513,12 +491,11 @@ module.exports = function (grunt) {
     //'wiredep', // TODO investigate as this injects jquery. Should not be needed
     'useminPrepare',
     'ngtemplates',
-    'concurrent:dist',
-    'autoprefixer',
+    'copy:styles',
+    'postcss',
     'concat',
     'ngAnnotate',
     'copy:dist',
-    //'cdnify',
     'cssmin',
     'uglify',
     'filerev',
