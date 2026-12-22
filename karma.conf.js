@@ -3,11 +3,16 @@ module.exports = function (config) {
     config.set({
         frameworks: ['jasmine'],
         basePath: '',
-        browsers: ['PhantomJS'],
-        //browsers: ['Chrome'],
-        logLevel: config.LOG_DEBUG,
-        plugins: ['karma-jasmine', 'karma-phantomjs-launcher'],
-        //plugins: ['karma-jasmine', 'karma-chrome-launcher'],
+        // PhantomJS can't parse the app's ES2015 code (template literals, let); run headless Chrome instead.
+        browsers: ['ChromeHeadlessNoSandbox'],
+        customLaunchers: {
+            ChromeHeadlessNoSandbox: {
+                base: 'Chrome',
+                flags: ['--headless', '--disable-gpu', '--no-sandbox', '--remote-debugging-port=9222']
+            }
+        },
+        logLevel: config.LOG_INFO,
+        plugins: ['karma-jasmine', 'karma-chrome-launcher'],
         ngHtml2JsPreprocessor: {
             // strip app from the file path
             stripPrefix: 'app'
