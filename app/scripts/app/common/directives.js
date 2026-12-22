@@ -190,10 +190,42 @@ angular.module('CommonModule')  // change page title
     }
   };
 }).directive('keyboard', function () {
+  var focusableSelector = 'a[href], button, input, select, textarea, [tabindex]';
+
+  // The next (or previous) element the Tab key would reach, in page order: visible, enabled,
+  // not tabindex="-1", and not a key on a keyboard popup.
+  function adjacentFocusable(from, forward) {
+    var items = $(focusableSelector).filter(function () {
+      var $item = $(this);
+      return this.tabIndex >= 0 && !this.disabled && $item.is(':visible') &&
+        $item.css('visibility') !== 'hidden' && !$item.closest('.ui-keyboard').length;
+    });
+    var index = items.index(from) + (forward ? 1 : -1);
+    return index >= 0 && index < items.length ? items.eq(index) : null;
+  }
+
   return {
     replace: true,
     restrict: 'EA',
     link: function (scope, element) {
+      // The keyboard plugin cancels every Tab keydown on its field, so Tab can't leave it, and its
+      // tabNavigation option skips selects and types a tab into textareas. This capture listener runs
+      // before the plugin's: it closes the popup, keeping the text, and moves focus like Tab would.
+      element[0].addEventListener('keydown', function (event) {
+        if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        event.preventDefault();
+        var keyboard = element.getkeyboard();
+        if (keyboard && keyboard.isOpen) {
+          keyboard.close(true);
+        }
+        var next = adjacentFocusable(element[0], !event.shiftKey);
+        if (next) {
+          next.focus();
+        }
+      }, true);
+
       element.keyboard({
         layout: 'custom',
         customLayout: {
