@@ -243,10 +243,10 @@ angular.module('NamesModule')  // Directive adds the geolocation autocompletes o
     }
   ]).directive('feedback', [
     'NamesService',
-    '$modal',
+    '$uibModal',
     '$stateParams',
     '$rootScope',
-    function (api, $modal, $stateParams, $rootScope) {
+    function (api, $uibModal, $stateParams, $rootScope) {
       return {
         //replace: true,
         restrict: 'EA',
@@ -256,10 +256,10 @@ angular.module('NamesModule')  // Directive adds the geolocation autocompletes o
             scope.feedbacks = resp;
           });
           scope.showFeedbacks = function () {
-            $modal.open({
+            $uibModal.open({
               templateUrl: 'tmpls/names/partials/feedbackModal.html',
               size: 'md',
-              controller: function ($scope, $modalInstance) {
+              controller: function ($scope, $uibModalInstance) {
                 $scope.modalTitle = 'Feedbacks on ' + attributes.name;
                 $scope.feedbacks = scope.feedbacks;
                 $scope.isAdmin = $rootScope.isAdmin;
@@ -267,7 +267,7 @@ angular.module('NamesModule')  // Directive adds the geolocation autocompletes o
                 $scope.deleteFeedbacks = function () {
                   api.deleteFeedbacks(attributes.name, function () {
                     $scope.feedbacks.splice(0, $scope.feedbacks.length);
-                    $modalInstance.close();
+                    $uibModalInstance.close();
                   });
                 };
                 // delete one feedback by id and remove from list
@@ -275,12 +275,12 @@ angular.module('NamesModule')  // Directive adds the geolocation autocompletes o
                   api.deleteFeedback(feedback.id, feedback.name, function () {
                     $scope.feedbacks.splice($scope.feedbacks.indexOf(feedback), 1);
                     if (!$scope.feedbacks.length) {
-                      $modalInstance.close();
+                      $uibModalInstance.close();
                     }
                   });
                 };
                 $scope.cancel = function () {
-                  $modalInstance.dismiss('cancel');
+                  $uibModalInstance.dismiss('cancel');
                 };
               }
             });

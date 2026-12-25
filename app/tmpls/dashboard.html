@@ -60,7 +60,7 @@
         <div class="heading_a"><span class="heading_text">Find Entry</span></div>
         <form ng-submit="exec_search()">
             <div class="input-group sepH_b">
-                <input class="form-control input-lg" placeholder="Enter name" id="appendedInputButton" type="text" ng-model="search.entry" typeahead="entry.name for entry in names | filter:$viewValue | limitTo:8" keyboard>
+                <input class="form-control input-lg" placeholder="Enter name" id="appendedInputButton" type="text" ng-model="search.entry" uib-typeahead="entry.name for entry in names | filter:$viewValue | limitTo:8" keyboard>
                 <span class="input-group-btn">
                     <button class="btn btn-success btn-lg" ng-disabled="!search.entry" ng-click="exec_search()" type="button"><i class="fa fa-search"></i> Search</button>
                 </span>

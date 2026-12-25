@@ -13,10 +13,7 @@ angular.module('dashboardappApp', [
   'ngTagsInput',
   'ui.bootstrap',
   'ncy-angular-breadcrumb',
-  'ngRetina',
   'toastr',
-  'NgSwitchery',
-  'textAngular',
   'angularFileUpload',
   'underscore',
   'angularUtils.directives.dirPagination',
@@ -79,8 +76,18 @@ angular.module('dashboardappApp', [
     prefixStateName: 'auth.home',
     templateUrl: 'tmpls/partials/breadcrumbs.html'
   });
-})  /* bootstrap-ui tooltips */.config(function ($tooltipProvider) {
-  $tooltipProvider.options({ appendToBody: true });
+})  /* Keep #/ URLs: AngularJS 1.6 changed the default hash prefix to #!/ */.config([
+  '$locationProvider',
+  function ($locationProvider) {
+    $locationProvider.hashPrefix('');
+  }
+])  /* AngularJS 1.6+ logs every unhandled promise rejection; the app was written for 1.5, which did not */.config([
+  '$qProvider',
+  function ($qProvider) {
+    $qProvider.errorOnUnhandledRejections(false);
+  }
+])  /* bootstrap-ui tooltips */.config(function ($uibTooltipProvider) {
+  $uibTooltipProvider.options({ appendToBody: true });
 })  /* Prefix ng-storage with application name for new change's sakes */.config([
   '$localStorageProvider', 'DomainConfigProvider',
   function ($localStorageProvider, DomainConfigProvider) {
@@ -118,9 +125,6 @@ angular.module('dashboardappApp', [
     $rootScope.$on('$stateChangeSuccess', function () {
       // scroll view to top
       $('html, body').animate({ scrollTop: 0 }, 200);
-      // fastclick (eliminate the 300ms delay between a physical tap and 
-      // the firing of a click event on mobile browsers)
-      FastClick.attach(document.body);
     });
     $rootScope.$on('$stateChangeStart', function (event, toState) {
       var requiresLogin = toState.data.requiresLogin, requiresAdminPriviledge = toState.data.requiresAdminPriviledge, requiresLexicographerPriviledge = toState.data.requiresLexicographerPriviledge, requiresLogout = toState.data.requiresLogout;
