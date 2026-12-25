@@ -6,8 +6,8 @@
                     alt="{{siteDisplayName}}" width="63" height="26"></a>
         </div>
 
-        <div class="header_user_actions dropdown" on-toggle="toggled(open)" dropdown>
-            <div class="dropdown-toggle user_dropdown" dropdown-toggle>
+        <div class="header_user_actions dropdown" on-toggle="toggled(open)" uib-dropdown>
+            <div class="dropdown-toggle user_dropdown" uib-dropdown-toggle>
                 <avatar width="38" height="38" ng-model="logged_in_user"></avatar>
                 <span class="caret"></span>
             </div>
@@ -19,7 +19,7 @@
         <div class="search_section hidden-sm hidden-xs" ng-controller="SearchController">
             <form ng-submit="exec_search()">
                 <input type="text" class="form-control input-sm" ng-model="search.entry"
-                    typeahead="entry.name for entry in names | filter:$viewValue | limitTo:8" keyboard>
+                    uib-typeahead="entry.name for entry in names | filter:$viewValue | limitTo:8" keyboard>
                 <button class="btn btn-link btn-sm" type="button" ng-disabled="!search.entry"
                     ng-click="exec_search()"><span class="icon_search"></span></button>
             </form>
