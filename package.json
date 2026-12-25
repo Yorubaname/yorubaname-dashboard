@@ -48,8 +48,10 @@
     "grunt-usemin": {
       "lodash": "^4.18.1"
     },
+    "htmlparser2": {
+      "domutils": "^4.1.0"
+    },
     "jshint": {
-      "domutils": "^4.1.0",
       "lodash": "^4.18.1",
       "minimatch": "^3.1.5"
     },
