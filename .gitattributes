@@ -1,0 +1,2 @@
+# patch-package cannot apply a patch checked out with CRLF line endings
+patches/*.patch text eol=lf

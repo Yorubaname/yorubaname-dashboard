@@ -1,0 +1,13 @@
+diff --git a/node_modules/grunt-usemin/lib/fileprocessor.js b/node_modules/grunt-usemin/lib/fileprocessor.js
+index de4d8d4..69cdbe6 100644
+--- a/node_modules/grunt-usemin/lib/fileprocessor.js
++++ b/node_modules/grunt-usemin/lib/fileprocessor.js
+@@ -167,7 +167,7 @@ FileProcessor.prototype.replaceWith = function replaceWith(block) {
+   if (typeof block.src === 'undefined' || block.src === null || block.src.length === 0) {
+     // there are no css or js files in the block, remove it completely
+     result = '';
+-  } else if (_.contains(_.keys(this.blockReplacements), block.type)) {
++  } else if (_.includes(_.keys(this.blockReplacements), block.type)) {
+     result = block.indent + conditionalStart + this.blockReplacements[block.type](block) + conditionalEnd;
+   } else {
+     result = '';
