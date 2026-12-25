@@ -3,7 +3,29 @@
 /* API Endpoint Service for API requests: Adapted from code base */
 angular.module('CommonModule').service('baseService', [
     '$http',
-    function ($http) {
+    function ($httpService) {
+        // AngularJS 1.6 removed .success() and .error() from $http promises. Every caller of
+        // baseService still uses them, so this wrapper puts back their AngularJS 1.5 behaviour:
+        // the callback gets (data, status, headers, config) and the original promise is returned.
+        function withLegacyCallbacks(promise) {
+            promise.success = function (fn) {
+                promise.then(function (response) {
+                    fn(response.data, response.status, response.headers, response.config);
+                });
+                return promise;
+            };
+            promise.error = function (fn) {
+                promise.then(null, function (response) {
+                    fn(response.data, response.status, response.headers, response.config);
+                });
+                return promise;
+            };
+            return promise;
+        }
+        function $http(config) {
+            return withLegacyCallbacks($httpService(config));
+        }
+        $http.defaults = $httpService.defaults;
         this.get = function (endpoint, data, headers) {
             return $http({
                 method: 'GET',

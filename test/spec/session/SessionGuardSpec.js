@@ -28,7 +28,7 @@ describe('Module: SessionModule: Factory: sessionGuard', function () {
   });
 
   it('ends the session on a 401 and shows the API message', function () {
-    sessionGuard.responseError({status: 401, data: {message: 'This account has been disabled.'}});
+    sessionGuard.responseError({status: 401, data: {message: 'This account has been disabled.'}}).catch(angular.noop);
     $timeout.flush();
 
     expect($localStorage.isAuthenticated).toBeUndefined();
@@ -38,8 +38,8 @@ describe('Module: SessionModule: Factory: sessionGuard', function () {
   });
 
   it('logs out once for concurrent 401s', function () {
-    sessionGuard.responseError({status: 401, data: {}});
-    sessionGuard.responseError({status: 401, data: {}});
+    sessionGuard.responseError({status: 401, data: {}}).catch(angular.noop);
+    sessionGuard.responseError({status: 401, data: {}}).catch(angular.noop);
     $timeout.flush();
 
     expect($state.go.calls.count()).toBe(1);
@@ -50,14 +50,15 @@ describe('Module: SessionModule: Factory: sessionGuard', function () {
   it('ignores a 401 when nobody is logged in, such as a failed login', function () {
     delete $localStorage.isAuthenticated;
 
-    sessionGuard.responseError({status: 401, data: {message: 'This account has been disabled.'}});
-    $timeout.verifyNoPendingTasks();
+    sessionGuard.responseError({status: 401, data: {message: 'This account has been disabled.'}}).catch(angular.noop);
+    // Since AngularJS 1.7 $timeout.verifyNoPendingTasks() also counts pending $q callbacks; only timeouts matter here.
+    angular.mock.inject(function ($verifyNoPendingTasks) { $verifyNoPendingTasks('$timeout'); });
 
     expect($state.go).not.toHaveBeenCalled();
   });
 
   it('ignores other errors', function () {
-    sessionGuard.responseError({status: 403, data: {}});
+    sessionGuard.responseError({status: 403, data: {}}).catch(angular.noop);
 
     expect($localStorage.isAuthenticated).toBe(true);
   });

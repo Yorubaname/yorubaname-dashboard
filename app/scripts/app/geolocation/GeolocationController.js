@@ -3,10 +3,10 @@
 angular.module('GeolocationModule')
     .controller('GeolocationController', [
         '$scope',
-        '$modal',
+        '$uibModal',
         'toastr',
         'geolocationService',
-        function ($scope, $modal, toastr, GeoLocationService) {
+        function ($scope, $uibModal, toastr, GeoLocationService) {
             $scope.geolocations = [];
 
             // Load all geolocations
@@ -18,7 +18,7 @@ angular.module('GeolocationModule')
 
             // Open the modal to add a new geolocation
             $scope.openAddGeoLocationModal = function () {
-                var modalInstance = $modal.open({
+                var modalInstance = $uibModal.open({
                     templateUrl: 'tmpls/geolocation/partials/addGeolocationModal.html',
                     controller: 'AddGeoLocationModalController'
                 });
@@ -65,16 +65,16 @@ angular.module('GeolocationModule')
     .controller('AddGeoLocationModalController', [
         '$scope',
         'toastr',
-        '$modalInstance',
+        '$uibModalInstance',
         'geolocationService',
-        function ($scope, toastr, $modalInstance, GeoLocationService) {
+        function ($scope, toastr, $uibModalInstance, GeoLocationService) {
             $scope.newGeoLocation = {};
 
             $scope.addGeoLocation = function () {
                 if ($scope.newGeoLocation.place && $scope.newGeoLocation.region) {
                     GeoLocationService.add($scope.newGeoLocation)
                         .then(function () {
-                            $modalInstance.close($scope.newGeoLocation);
+                            $uibModalInstance.close($scope.newGeoLocation);
                         })
                         .catch(function(error){
                             toastr.error(error.data.message);
@@ -83,6 +83,6 @@ angular.module('GeolocationModule')
             };
 
             $scope.cancel = function () {
-                $modalInstance.dismiss('cancel');
+                $uibModalInstance.dismiss('cancel');
             };
         }]);
