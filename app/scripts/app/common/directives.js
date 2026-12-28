@@ -230,8 +230,10 @@ angular.module('CommonModule')  // change page title
         layout: 'custom',
         customLayout: {
           'normal': [
-            'à á è é ẹ̀ ẹ ẹ́ ì í',
-            'ò ó ọ̀ ọ ọ́ ṣ ù ú'
+            'à á ǎ â è é ě ê',
+            'ẹ̀ ẹ ẹ́ ẹ̌ ệ ì í ǐ î',
+            'ò ó ǒ ô ọ̀ ọ ọ́ ọ̌ ộ',
+            'ṣ ù ú ǔ û'
           ],
           'shift': [
             'Ň W Ĕ R T Ž Ú Å S D Í Ò',
